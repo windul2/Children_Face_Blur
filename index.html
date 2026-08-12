@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="#0f172a" name="theme-color"/>
+<title>진아 9:16 얼굴·머리 블러 ZIP</title>
+<style>
+  :root{
+    --bg:#08101e; --panel:#10192d; --panel2:#16233c; --line:#2a3a59;
+    --text:#eef4ff; --muted:#a0b1ce; --accent:#8b5cf6; --accent2:#60a5fa;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:linear-gradient(180deg,#07101d,#0b1324 42%,#10192d);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif}
+  body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  button,input,select{font:inherit}
+  .wrap{width:min(1080px,100%);margin:0 auto;padding:18px}
+  .hero{padding:18px 4px 10px}
+  .eyebrow{font-size:12px;letter-spacing:.12em;font-weight:900;color:#c4b5fd}
+  h1{margin:8px 0 6px;font-size:clamp(28px,6vw,44px);line-height:1.06;letter-spacing:-.04em}
+  .sub{max-width:860px;color:var(--muted);font-size:14px;line-height:1.6}
+  .card{background:rgba(16,25,45,.94);border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 16px 44px rgba(0,0,0,.22)}
+  .drop{position:relative;border:1.5px dashed #536a96;border-radius:18px;padding:28px 18px;text-align:center;background:linear-gradient(180deg,rgba(139,92,246,.11),rgba(96,165,250,.05));cursor:pointer;transition:.18s}
+  .drop.drag{border-color:#c4b5fd;background:rgba(139,92,246,.16);transform:scale(1.005)}
+  .drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+  .drop strong{display:block;font-size:18px;margin-bottom:6px}
+  .drop span{font-size:13px;color:var(--muted)}
+  .fileline{margin-top:10px;font-size:13px;color:#dbe8ff;word-break:break-all}
+  .presetRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .preset{border:1px solid #41577d;background:#111b2f;color:#eaf1ff;border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer}
+  .preset:hover{filter:brightness(1.08)}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .field{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:12px}
+  .field label{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#d8e4f7;margin-bottom:8px;font-weight:800}
+  .hint{font-size:11px;color:var(--muted);font-weight:600}
+  select,input[type="range"]{width:100%}
+  select{appearance:none;background:#0d1628;color:var(--text);border:1px solid #344765;border-radius:11px;padding:11px}
+  input[type="range"]{accent-color:var(--accent)}
+  .checks{display:flex;gap:10px;align-items:flex-start;color:#eef2ff;font-size:13px}
+  .checks input{width:18px;height:18px;accent-color:var(--accent);margin-top:1px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn{border:0;border-radius:14px;padding:13px 18px;font-weight:900;cursor:pointer;min-height:48px}
+  .primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;flex:1 1 260px}
+  .secondary{background:#253551;color:#eef4ff;border:1px solid #3d5175}
+  .btn:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.4)}
+  .status{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:15px}
+  .bar{height:12px;background:#0b1323;border:1px solid #263851;border-radius:999px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#60a5fa);transition:width .2s}
+  .pct{font-variant-numeric:tabular-nums;color:#d7e0f1;font-weight:900;font-size:13px}
+  .summary{display:none;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+  .pill{background:#111b2f;border:1px solid #2b3d5c;border-radius:13px;padding:10px;text-align:center}
+  .pill b{display:block;font-size:20px}.pill small{color:var(--muted)}
+  .log{margin-top:10px;min-height:72px;max-height:210px;overflow:auto;background:#09101c;border:1px solid #22304a;border-radius:13px;padding:11px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#bac8df;white-space:pre-wrap}
+  .warning{margin-top:12px;padding:12px;border-radius:13px;background:#2b2110;border:1px solid #6a5321;color:#ffecaf;font-size:12px;line-height:1.6}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .preview{background:#0a1221;border:1px solid #22304a;border-radius:16px;padding:12px}
+  .preview h3{margin:0 0 10px;font-size:14px}
+  .preview .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .preview figure{margin:0}
+  .preview figcaption{margin-bottom:6px;color:#cfdbef;font-size:12px;font-weight:700}
+  .preview canvas{width:100%;aspect-ratio:9/16;object-fit:contain;background:#111827;border-radius:12px;border:1px solid #243652}
+  .reviewBox{font-size:12px;line-height:1.55;color:#d4def0}
+  details{margin-top:12px;border-top:1px solid #273855;padding-top:12px}
+  summary{cursor:pointer;color:#dce6ff;font-weight:900}
+  .tech{font-size:12px;color:var(--muted);line-height:1.65}
+  .footer{padding:8px 4px 30px;color:#71819c;font-size:11px;line-height:1.6}
+  @media(max-width:760px){.wrap{padding:12px}.card{padding:14px;border-radius:18px}.grid,.row2{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,1fr)}.preview .pair{grid-template-columns:1fr}.drop{padding:22px 12px}}
+
+/* V3.2 horizontal card UI */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{touch-action:pan-x;background:linear-gradient(180deg,#07101d,#0b1324 55%,#0c1527)}
+.cardApp{height:100dvh;max-width:980px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
+.appHero{flex:0 0 auto;padding:6px 4px 7px}.appHero h1{font-size:clamp(21px,5vw,32px);margin:4px 0}.appHero .sub{font-size:12px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.appHero .eyebrow{font-size:10px}
+.deckTop{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 4px 8px}.stepTitle{font-size:13px;font-weight:900;color:#dce7ff}.dots{display:flex;gap:6px}.dot{width:8px;height:8px;border:0;border-radius:999px;padding:0;background:#40516f;cursor:pointer;transition:.2s}.dot.active{width:23px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.deckViewport{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;border-radius:24px}.deckTrack{height:100%;display:flex;transition:transform .38s cubic-bezier(.22,.8,.3,1);will-change:transform}
+.deckCard{flex:0 0 100%;width:100%;height:100%;min-width:0;background:rgba(16,25,45,.96);border:1px solid var(--line);border-radius:24px;padding:15px;box-shadow:0 18px 46px rgba(0,0,0,.24);overflow:hidden;display:flex;flex-direction:column}
+.cardHead{display:flex;align-items:center;gap:9px;flex:0 0 auto}.cardNum{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;background:linear-gradient(135deg,rgba(139,92,246,.26),rgba(96,165,250,.18));border:1px solid #42577a;font-size:11px;font-weight:900}.cardHead h2{margin:0;font-size:19px}.cardSub{margin:6px 0 10px;color:var(--muted);font-size:11px;line-height:1.4;flex:0 0 auto}
+.deckCard .drop{padding:clamp(24px,7vh,54px) 16px;margin-top:4px}.deckCard .fileline{margin:10px 2px}.deckCard .presetRow{margin-top:12px}.deckCard .preset{padding:9px 12px;font-size:12px}
+.compactGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-content:start}.compactGrid .field{padding:9px 10px}.compactGrid .field label{margin-bottom:5px;font-size:11px}.compactGrid select{padding:8px;font-size:12px}.compactGrid input[type=range]{height:20px}
+.optionGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-content:start}.optionGrid .field{padding:10px}.optionGrid .checks{font-size:12px;line-height:1.35}.miniNote{margin-top:10px;padding:10px 12px;background:#0b1425;border:1px solid #293a58;border-radius:12px;color:#b9c8df;font-size:11px;line-height:1.45}
+.deckCard .actions{margin-top:4px}.deckCard .btn{min-height:44px;padding:10px 13px;font-size:12px}.deckCard .status{margin-top:10px}.deckCard .summary{gap:6px;margin-top:8px}.deckCard .pill{padding:7px}.deckCard .pill b{font-size:17px}.deckCard .pill small{font-size:10px}.deckCard .log{flex:1 1 auto;min-height:0;max-height:none;margin-top:8px;font-size:11px}
+.deckCard .row2{grid-template-columns:1.15fr .85fr;gap:9px;margin-top:0;min-height:0;flex:1 1 auto}.deckCard .preview{padding:9px;min-height:0;overflow:hidden}.deckCard .preview h3{font-size:12px;margin-bottom:6px}.deckCard .preview .pair{grid-template-columns:1fr 1fr;gap:7px;height:calc(100% - 22px)}.deckCard .preview figure{min-width:0;display:flex;flex-direction:column}.deckCard .preview figcaption{font-size:10px;margin-bottom:4px}.deckCard .preview canvas{min-height:0;height:100%;width:100%;object-fit:contain;aspect-ratio:auto}.deckCard .reviewBox{font-size:10px;line-height:1.4}.deckCard .reviewBox ul{padding-left:16px;margin:7px 0}.deckCard .warning{margin-top:8px;padding:8px 10px;font-size:10px;line-height:1.4}.deckCard details{margin-top:7px;padding-top:6px;font-size:10px}.deckCard .tech{font-size:9px;line-height:1.4}
+.deckControls{flex:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:9px 2px 0}.navBtn{border:1px solid #3d5175;background:#17233b;color:#eaf1ff;border-radius:13px;min-height:43px;padding:9px 14px;font-weight:900;cursor:pointer}.navBtn:last-child{justify-self:stretch}.primaryNav{background:linear-gradient(135deg,#6d4ce6,#4b8ee5);border:0}.navBtn:disabled{opacity:.35}.cardCount{font-size:12px;font-weight:900;color:#9fb0cc;min-width:48px;text-align:center}
+@media(max-width:760px){.cardApp{padding:8px 9px calc(8px + env(safe-area-inset-bottom))}.appHero .sub{display:none}.deckCard{padding:12px;border-radius:20px}.compactGrid,.optionGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.compactGrid .field,.optionGrid .field{padding:8px}.deckCard .row2{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.deckCard .reviewBox{display:none}.deckCard .warning{font-size:9px}.deckCard details{display:none}.deckCard .preview .pair{grid-template-columns:1fr 1fr}.deckControls{padding-top:7px}.navBtn{min-height:40px;padding:8px 11px;font-size:12px}}
+@media(max-height:680px){.appHero .sub{display:none}.cardSub{display:none}.deckCard{padding:10px}.deckCard .drop{padding:20px 12px}.presetRow{margin-top:8px!important}.compactGrid .field,.optionGrid .field{padding:6px 8px}.deckCard .warning,.deckCard details{display:none}.deckCard .actions{gap:6px}.deckCard .btn{min-height:38px;padding:7px 10px}.deckControls{padding-top:5px}.navBtn{min-height:36px}}
+</style>
+</head>
+<body>
+<main class="wrap cardApp">
+<section class="appHero">
+  <div class="eyebrow">JINA PHOTO APP</div>
+  <h1>ZIP 사진 블러</h1>
+  <div class="sub">사진 ZIP을 선택하고, 미리보기 확인 후 전체 처리까지 순서대로 진행할 수 있습니다.</div>
+</section>
+<div class="deckTop">
+  <div class="stepTitle" id="stepTitle">1 · ZIP 선택</div>
+  <div class="dots" id="dots" aria-label="카드 위치">
+    <button type="button" class="dot active" data-go="0" aria-label="1번 카드"></button>
+    <button type="button" class="dot" data-go="1" aria-label="2번 카드"></button>
+    <button type="button" class="dot" data-go="2" aria-label="3번 카드"></button>
+    <button type="button" class="dot" data-go="3" aria-label="4번 카드"></button>
+    <button type="button" class="dot" data-go="4" aria-label="5번 카드"></button>
+    <button type="button" class="dot" data-go="5" aria-label="6번 카드"></button>
+  </div>
+</div>
+<div class="deckViewport" id="deckViewport">
+  <div class="deckTrack" id="deckTrack">
+    <section class="deckCard" data-step="0">
+      <div class="cardHead"><span class="cardNum">01</span><h2>ZIP 선택</h2></div>
+      <div class="cardSub">사진이 들어 있는 ZIP 파일을 선택합니다.</div>
+      <div id="drop" class="drop">
+        <input id="zipInput" type="file" accept=".zip,application/zip" />
+        <strong>ZIP 파일 선택</strong>
+        <span>JPG · JPEG · PNG · WEBP 사진</span>
+      </div>
+      <div id="fileline" class="fileline">아직 선택된 파일이 없습니다.</div>
+      <div class="presetRow">
+        <button type="button" id="presetV1" class="preset">기본 프리셋</button>
+        <button type="button" id="presetStrict" class="preset">보수 프리셋</button>
+        <button type="button" id="presetHQ" class="preset">고화질 프리셋</button>
+      </div>
+    </section>
+
+    <section class="deckCard" data-step="1">
+      <div class="cardHead"><span class="cardNum">02</span><h2>기본 설정</h2></div>
+      <div class="cardSub">출력 크기와 블러 범위를 설정합니다.</div>
+      <div class="grid compactGrid">
+        <div class="field"><label>출력 해상도 <span class="hint">9:16</span></label><select id="resolution"><option value="720x1280" selected>720 × 1280 · 모바일 권장</option><option value="1080x1920">1080 × 1920 · 고화질</option></select></div>
+        <div class="field"><label>9:16 배치 <span class="hint">원본 보호</span></label><select id="fitMode"><option value="contain" selected>전체 보존 · 여백 사용</option><option value="cover">화면 채움 · 중앙 크롭</option><option value="blurback">전체 보존 · 흐린 배경 채움</option></select></div>
+        <div class="field"><label>블러 강도 <span id="blurVal" class="hint">30 px</span></label><input id="blur" type="range" min="16" max="80" value="30" /></div>
+        <div class="field"><label>머리 보호 범위 <span id="headVal" class="hint">175%</span></label><input id="headScale" type="range" min="125" max="250" value="175" /></div>
+        <div class="field"><label>탐지 민감도 <span id="confVal" class="hint">0.38</span></label><input id="confidence" type="range" min="18" max="70" value="38" /></div>
+        <div class="field"><label>JPG 품질 <span id="qualityVal" class="hint">90%</span></label><input id="quality" type="range" min="70" max="96" value="90" /></div>
+      </div>
+    </section>
+
+    <section class="deckCard" data-step="2">
+      <div class="cardHead"><span class="cardNum">03</span><h2>탐지 옵션</h2></div>
+      <div class="cardSub">필요한 옵션만 선택해 사용할 수 있습니다.</div>
+      <div class="grid optionGrid">
+        <div class="field"><div class="checks"><input id="precision" type="checkbox" checked /><label for="precision">정밀 탐색: 전체 + 6분할 재탐지</label></div></div>
+        <div class="field"><div class="checks"><input id="smallFaceBoost" type="checkbox" /><label for="smallFaceBoost">작은 얼굴 보강</label></div></div>
+        <div class="field"><div class="checks"><input id="extraGrid" type="checkbox" /><label for="extraGrid">추가 강화: 12분할 재탐지</label></div></div>
+        <div class="field"><div class="checks"><input id="ellipse" type="checkbox" checked /><label for="ellipse">타원형 블러</label></div></div>
+        <div class="field"><div class="checks"><input id="feather" type="checkbox" checked /><label for="feather">경계 부드럽게</label></div></div>
+      </div>
+      <div class="miniNote">기본 프리셋은 얼굴과 머리 영역만 자연스럽게 가리도록 설정되어 있습니다.</div>
+    </section>
+
+    <section class="deckCard" data-step="3">
+      <div class="cardHead"><span class="cardNum">04</span><h2>미리보기 테스트</h2></div>
+      <div class="cardSub">첫 사진으로 확인한 뒤, 여기서 바로 전체 처리를 시작할 수 있습니다.</div>
+      <div class="actions">
+        <button id="testBtn" class="btn secondary" type="button" disabled>첫 사진 테스트</button>
+        <button id="startBtnQuick" class="btn primary" type="button" disabled>전체 처리 시작</button>
+      </div>
+      <div class="miniNote">테스트 후 다음 카드에서 미리보기를 확인해 주세요.</div>
+    </section>
+
+    <section class="deckCard" data-step="4">
+      <div class="cardHead"><span class="cardNum">05</span><h2>미리보기 확인</h2></div>
+      <div class="cardSub">처리 전·후 이미지를 비교해 확인합니다.</div>
+      <div class="row2">
+        <div class="preview">
+          <h3>미리보기</h3>
+          <div class="pair">
+            <figure><figcaption>처리 전</figcaption><canvas id="previewBefore" width="180" height="320"></canvas></figure>
+            <figure><figcaption>처리 후</figcaption><canvas id="previewAfter" width="180" height="320"></canvas></figure>
+          </div>
+        </div>
+        <div class="preview reviewBox">
+          <h3>확인 항목</h3>
+          <ul>
+            <li>얼굴과 머리 부분이 충분히 가려졌는지 확인해 주세요.</li>
+            <li>옆얼굴, 작은 얼굴, 화면 가장자리 얼굴도 함께 확인해 주세요.</li>
+            <li>다음 카드에서도 전체 처리를 시작할 수 있습니다.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="warning">미리보기가 괜찮으면 다음 카드에서 전체 ZIP 처리를 진행해 주세요.</div>
+    </section>
+
+    <section class="deckCard" data-step="5">
+      <div class="cardHead"><span class="cardNum">06</span><h2>전체 처리 · 다운로드</h2></div>
+      <div class="cardSub">전체 사진을 처리하고 결과 ZIP을 다운로드합니다.</div>
+      <div class="actions">
+        <button id="startBtn" class="btn primary" type="button" disabled>전체 처리 시작</button>
+        <button id="cancelBtn" class="btn secondary" type="button" disabled>중지</button>
+      </div>
+      <div class="status"><div class="bar"><i id="bar"></i></div><div id="pct" class="pct">0%</div></div>
+      <div id="summary" class="summary">
+        <div class="pill"><b id="sAll">0</b><small>입력 사진</small></div>
+        <div class="pill"><b id="sDone">0</b><small>처리 완료</small></div>
+        <div class="pill"><b id="sFaces">0</b><small>검출 얼굴</small></div>
+        <div class="pill"><b id="sReview">0</b><small>확인 필요</small></div>
+        <div class="pill"><b id="sError">0</b><small>오류</small></div>
+      </div>
+      <div id="log" class="log">준비됨</div>
+      <div class="warning">결과 ZIP에는 확인용 CSV와 처리 결과 JPG가 함께 저장됩니다.</div>
+    </section>
+  </div>
+</div>
+<div class="deckControls">
+  <button type="button" id="prevCard" class="navBtn" aria-label="이전 카드">← 이전</button>
+  <div class="cardCount" id="cardCount">1 / 6</div>
+  <button type="button" id="nextCard" class="navBtn primaryNav" aria-label="다음 카드">다음 →</button>
+</div>
+</main>
+<script>
+(() => {
+  const titles=['1 · ZIP 선택','2 · 기본 설정','3 · 탐지 옵션','4 · 미리보기 테스트','5 · 미리보기 확인','6 · 전체 처리 · 다운로드'];
+  let index=0, startX=0, deltaX=0, dragging=false;
+  const max=titles.length-1;
+  const track=document.getElementById('deckTrack');
+  const viewport=document.getElementById('deckViewport');
+  const dots=[...document.querySelectorAll('.dot')];
+  const prev=document.getElementById('prevCard');
+  const next=document.getElementById('nextCard');
+  const count=document.getElementById('cardCount');
+  const title=document.getElementById('stepTitle');
+  function go(n){
+    index=Math.max(0,Math.min(max,n));
+    track.style.transform=`translate3d(${-index*100}%,0,0)`;
+    dots.forEach((d,i)=>d.classList.toggle('active',i===index));
+    prev.disabled=index===0;
+    next.disabled=index===max;
+    count.textContent=`${index+1} / ${titles.length}`;
+    title.textContent=titles[index];
+  }
+  window.cardUI={go,getIndex:()=>index};
+  dots.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
+  prev.addEventListener('click',()=>go(index-1));
+  next.addEventListener('click',()=>go(index+1));
+  viewport.addEventListener('pointerdown',e=>{ if(e.target.closest('input,select,button,label')) return; dragging=true; startX=e.clientX; deltaX=0; track.style.transition='none'; viewport.setPointerCapture?.(e.pointerId); });
+  viewport.addEventListener('pointermove',e=>{ if(!dragging) return; deltaX=e.clientX-startX; const px=(-index*viewport.clientWidth)+deltaX; track.style.transform=`translate3d(${px}px,0,0)`; });
+  function finish(){ if(!dragging) return; dragging=false; track.style.transition='transform .38s cubic-bezier(.22,.8,.3,1)'; if(Math.abs(deltaX)>Math.min(70,viewport.clientWidth*.18)) go(index+(deltaX<0?1:-1)); else go(index); }
+  viewport.addEventListener('pointerup',finish); viewport.addEventListener('pointercancel',finish);
+  window.addEventListener('keydown',e=>{ if(e.key==='ArrowRight') go(index+1); if(e.key==='ArrowLeft') go(index-1); });
+  document.getElementById('zipInput')?.addEventListener('change',()=>{ if(document.getElementById('zipInput').files?.length) setTimeout(()=>go(1),180); });
+  go(0);
+})();
+</script>
+<script type="module">
+import Human from 'https://cdn.jsdelivr.net/npm/@vladmandic/human@3.3.6/dist/human.esm.js';
+import JSZip from 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm';
+
+const $ = (id) => document.getElementById(id);
+const ui = {
+  zipInput: $('zipInput'), drop: $('drop'), fileline: $('fileline'), resolution: $('resolution'), fitMode: $('fitMode'),
+  blur: $('blur'), blurVal: $('blurVal'), headScale: $('headScale'), headVal: $('headVal'), confidence: $('confidence'), confVal: $('confVal'),
+  quality: $('quality'), qualityVal: $('qualityVal'), precision: $('precision'), smallFaceBoost: $('smallFaceBoost'), extraGrid: $('extraGrid'), ellipse: $('ellipse'), feather: $('feather'),
+  testBtn: $('testBtn'), startBtnQuick: $('startBtnQuick'), startBtn: $('startBtn'), cancelBtn: $('cancelBtn'), bar: $('bar'), pct: $('pct'), summary: $('summary'), log: $('log'),
+  sAll: $('sAll'), sDone: $('sDone'), sFaces: $('sFaces'), sReview: $('sReview'), sError: $('sError'),
+  previewBefore: $('previewBefore'), previewAfter: $('previewAfter'),
+  presetV1: $('presetV1'), presetStrict: $('presetStrict'), presetHQ: $('presetHQ')
+};
+
+let selectedZip = null;
+let cancelRequested = false;
+let human = null;
+let engineReady = false;
+let exactV1Mode = true;
+
+function log(msg, reset = false) {
+  const ts = new Date().toLocaleTimeString('ko-KR', { hour12: false });
+  if (reset) ui.log.textContent = '';
+  ui.log.textContent += `${reset ? '' : '\n'}[${ts}] ${msg}`;
+  ui.log.scrollTop = ui.log.scrollHeight;
+}
+function setProgress(done, total, prefix='') {
+  const p = total ? Math.round(done / total * 100) : 0;
+  ui.bar.style.width = `${p}%`;
+  ui.pct.textContent = `${prefix}${p}%`;
+}
+function safeName(name) { return name.replace(/\\/g, '/').split('/').pop().replace(/[^\p{L}\p{N}._ -]+/gu, '_'); }
+function baseName(name) { return safeName(name).replace(/\.[^.]+$/, ''); }
+function sleepFrame() { return new Promise(r => requestAnimationFrame(() => r())); }
+function makeCanvas(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; return c; }
+
+function updateRangeLabels() {
+  ui.blurVal.textContent = `${ui.blur.value} px`;
+  ui.headVal.textContent = `${ui.headScale.value}%`;
+  ui.confVal.textContent = (Number(ui.confidence.value) / 100).toFixed(2);
+  ui.qualityVal.textContent = `${ui.quality.value}%`;
+}
+function applyPreset(type) {
+  if (type === 'v1') {
+    exactV1Mode = true;
+    ui.resolution.value = '720x1280';
+    ui.fitMode.value = 'contain';
+    ui.blur.value = '30';
+    ui.headScale.value = '175';
+    ui.confidence.value = '38';
+    ui.quality.value = '90';
+    ui.precision.checked = true;
+    ui.smallFaceBoost.checked = false;
+    ui.extraGrid.checked = false;
+    ui.ellipse.checked = true;
+    ui.feather.checked = false;
+  } else if (type === 'strict') {
+    exactV1Mode = false;
+    ui.resolution.value = '720x1280';
+    ui.fitMode.value = 'contain';
+    ui.blur.value = '40';
+    ui.headScale.value = '190';
+    ui.confidence.value = '32';
+    ui.quality.value = '90';
+    ui.precision.checked = true;
+    ui.smallFaceBoost.checked = true;
+    ui.extraGrid.checked = true;
+    ui.ellipse.checked = true;
+    ui.feather.checked = true;
+  } else if (type === 'hq') {
+    exactV1Mode = false;
+    ui.resolution.value = '1080x1920';
+    ui.fitMode.value = 'contain';
+    ui.blur.value = '30';
+    ui.headScale.value = '175';
+    ui.confidence.value = '38';
+    ui.quality.value = '92';
+    ui.precision.checked = true;
+    ui.smallFaceBoost.checked = false;
+    ui.extraGrid.checked = false;
+    ui.ellipse.checked = true;
+    ui.feather.checked = true;
+  }
+  updateRangeLabels();
+}
+
+async function initEngine() {
+  if (engineReady) return;
+  log('앱을 준비하는 중…');
+  const config = {
+    backend: 'webgl',
+    modelBasePath: 'https://cdn.jsdelivr.net/npm/@vladmandic/human@3.3.6/models/',
+    cacheSensitivity: 0,
+    warmup: 'face',
+    cacheModels: true,
+    filter: { enabled: true, equalization: true },
+    face: {
+      enabled: true,
+      detector: { enabled: true, rotation: true, maxDetected: 50, minConfidence: Number(ui.confidence.value) / 100, iouThreshold: 0.2 },
+      mesh: { enabled: false }, iris: { enabled: false }, description: { enabled: false }, emotion: { enabled: false },
+      antispoof: { enabled: false }, liveness: { enabled: false }, attention: { enabled: false }, gear: { enabled: false }
+    },
+    body: { enabled: false }, hand: { enabled: false }, object: { enabled: false }, gesture: { enabled: false }, segmentation: { enabled: false }
+  };
+  human = new Human(config);
+  try {
+    await human.load();
+    await human.warmup();
+  } catch (e) {
+    log('호환 모드로 다시 준비하는 중…');
+    human = new Human({ ...config, backend:'wasm', wasmPath:'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/' });
+    await human.load();
+    await human.warmup();
+  }
+  engineReady = true;
+  log('준비 완료.');
+}
+
+function parseBox(face){
+  const b = face?.box || face?.boxRaw || face?.bbox;
+  if (Array.isArray(b) && b.length >= 4) return {x:+b[0],y:+b[1],w:+b[2],h:+b[3],score:+(face.score ?? face.confidence ?? 1)};
+  if (b && typeof b === 'object') {
+    const x = +(b.x ?? b.left ?? 0), y = +(b.y ?? b.top ?? 0);
+    const w = +(b.width ?? (b.right != null ? b.right - x : 0)), h = +(b.height ?? (b.bottom != null ? b.bottom - y : 0));
+    return {x,y,w,h,score:+(face.score ?? face.confidence ?? 1)};
+  }
+  return null;
+}
+function iou(a,b){
+  const x1=Math.max(a.x,b.x), y1=Math.max(a.y,b.y), x2=Math.min(a.x+a.w,b.x+b.w), y2=Math.min(a.y+a.h,b.y+b.h);
+  const inter=Math.max(0,x2-x1)*Math.max(0,y2-y1);
+  return inter / Math.max(1,a.w*a.h+b.w*b.h-inter);
+}
+function containsMostly(a,b){
+  const x1=Math.max(a.x,b.x), y1=Math.max(a.y,b.y), x2=Math.min(a.x+a.w,b.x+b.w), y2=Math.min(a.y+a.h,b.y+b.h);
+  const inter=Math.max(0,x2-x1)*Math.max(0,y2-y1);
+  return inter / Math.max(1, Math.min(a.w*a.h,b.w*b.h));
+}
+function mergeBoxesV1(boxes){
+  const sorted = boxes.filter(b=>b && b.w>5 && b.h>5).sort((a,b)=>(b.score||0)-(a.score||0));
+  const out=[];
+  for(const b of sorted){
+    let duplicate=false;
+    for(const o of out){
+      const c1x=b.x+b.w/2,c1y=b.y+b.h/2,c2x=o.x+o.w/2,c2y=o.y+o.h/2;
+      const dist=Math.hypot(c1x-c2x,c1y-c2y);
+      const near=dist < Math.min(Math.max(b.w,b.h),Math.max(o.w,o.h))*0.35;
+      if(iou(b,o)>0.28 || near){ duplicate=true; break; }
+    }
+    if(!duplicate) out.push(b);
+  }
+  return out;
+}
+
+function mergeBoxes(boxes){
+  const sorted = boxes.filter(b=>b && b.w>5 && b.h>5 && Number.isFinite(b.x) && Number.isFinite(b.y)).sort((a,b)=>(b.score||0)-(a.score||0));
+  const out=[];
+  for(const b of sorted){
+    let dup=false;
+    for(const o of out){
+      const c1x=b.x+b.w/2,c1y=b.y+b.h/2,c2x=o.x+o.w/2,c2y=o.y+o.h/2;
+      const dist=Math.hypot(c1x-c2x,c1y-c2y);
+      const near=dist < Math.min(Math.max(b.w,b.h),Math.max(o.w,o.h))*0.42;
+      if(iou(b,o)>0.22 || containsMostly(b,o)>0.72 || near){ dup=true; break; }
+    }
+    if(!dup) out.push(b);
+  }
+  return out;
+}
+async function detectOnCanvas(canvas, offsetX=0, offsetY=0, scaleBack=1){
+  const minConfidence=Number(ui.confidence.value)/100;
+  const result = await human.detect(canvas,{face:{detector:{minConfidence}}});
+  const faces = result?.face || [];
+  return faces.map(parseBox).filter(Boolean).map(b=>({x:b.x/scaleBack+offsetX,y:b.y/scaleBack+offsetY,w:b.w/scaleBack,h:b.h/scaleBack,score:b.score}));
+}
+
+async function runTiledDetection(canvas, cols, rows, overlap){
+  const boxes=[];
+  const W=canvas.width,H=canvas.height;
+  for(let ry=0; ry<rows; ry++){
+    for(let cx=0; cx<cols; cx++){
+      if(cancelRequested) return boxes;
+      const cellW=W/cols, cellH=H/rows;
+      let x=cx*cellW-cellW*overlap, y=ry*cellH-cellH*overlap;
+      let w=cellW*(1+2*overlap), h=cellH*(1+2*overlap);
+      x=Math.max(0,Math.round(x)); y=Math.max(0,Math.round(y));
+      w=Math.min(W-x,Math.round(w)); h=Math.min(H-y,Math.round(h));
+      const tile=makeCanvas(w,h);
+      tile.getContext('2d',{alpha:false}).drawImage(canvas,x,y,w,h,0,0,w,h);
+      boxes.push(...await detectOnCanvas(tile,x,y));
+      tile.width=1; tile.height=1;
+      await sleepFrame();
+    }
+  }
+  return boxes;
+}
+
+async function detectRobust(canvas){
+  if(exactV1Mode){
+    let boxes = await detectOnCanvas(canvas);
+    if(!ui.precision.checked) return mergeBoxesV1(boxes);
+    const W=canvas.width,H=canvas.height;
+    const cols=2, rows=3, overlap=.14;
+    for(let ry=0; ry<rows; ry++){
+      for(let cx=0; cx<cols; cx++){
+        if(cancelRequested) break;
+        const cellW=W/cols, cellH=H/rows;
+        let x=cx*cellW-cellW*overlap, y=ry*cellH-cellH*overlap;
+        let w=cellW*(1+2*overlap), h=cellH*(1+2*overlap);
+        x=Math.max(0,Math.round(x)); y=Math.max(0,Math.round(y));
+        w=Math.min(W-x,Math.round(w)); h=Math.min(H-y,Math.round(h));
+        const tile=makeCanvas(w,h);
+        tile.getContext('2d',{alpha:false}).drawImage(canvas,x,y,w,h,0,0,w,h);
+        boxes.push(...await detectOnCanvas(tile,x,y));
+        tile.width=1; tile.height=1;
+        await sleepFrame();
+      }
+    }
+    return mergeBoxesV1(boxes);
+  }
+
+  let boxes=[];
+  boxes.push(...await detectOnCanvas(canvas));
+  await sleepFrame();
+
+  if(ui.smallFaceBoost.checked){
+    const longSide=Math.max(canvas.width, canvas.height);
+    const boostScale=longSide < 1400 ? Math.min(2, 1600 / longSide) : 1;
+    if(boostScale > 1.02){
+      const up=makeCanvas(Math.round(canvas.width*boostScale), Math.round(canvas.height*boostScale));
+      up.getContext('2d',{alpha:false}).drawImage(canvas,0,0,up.width,up.height);
+      boxes.push(...await detectOnCanvas(up,0,0,boostScale));
+      up.width=1; up.height=1;
+      await sleepFrame();
+    }
+  }
+
+  if(ui.precision.checked){
+    boxes.push(...await runTiledDetection(canvas,2,3,0.14));
+  }
+  if(ui.extraGrid.checked){
+    boxes.push(...await runTiledDetection(canvas,3,4,0.18));
+  }
+  return mergeBoxes(boxes);
+}
+
+function headBox(face,W,H){
+  const scale=Number(ui.headScale.value)/100;
+  const sx=scale;
+  const sy=scale*1.08;
+  const cx=face.x+face.w/2;
+  const nw=face.w*sx, nh=face.h*sy;
+  const topExtra=(nh-face.h)*0.68;
+  const x0=cx-nw/2;
+  const y0=face.y-topExtra;
+  const x=Math.max(0,x0), y=Math.max(0,y0);
+  const right=Math.min(W,x0+nw), bottom=Math.min(H,y0+nh);
+  return {x,y,w:Math.max(1,right-x),h:Math.max(1,bottom-y)};
+}
+function drawMaskShape(ctx,b){
+  ctx.beginPath();
+  if(ui.ellipse.checked){
+    ctx.ellipse(b.x+b.w/2,b.y+b.h/2,b.w/2,b.h/2,0,0,Math.PI*2);
+  } else {
+    const r=Math.min(b.w,b.h)*.18;
+    ctx.roundRect(b.x,b.y,b.w,b.h,r);
+  }
+}
+function applyBlur(canvas,faces){
+  const ctx=canvas.getContext('2d',{alpha:false});
+  const source=makeCanvas(canvas.width,canvas.height);
+  source.getContext('2d',{alpha:false}).drawImage(canvas,0,0);
+  const blurPx=Number(ui.blur.value);
+  const heads=faces.map(f=>headBox(f,canvas.width,canvas.height));
+
+  if(exactV1Mode){
+    for(const b of heads){
+      ctx.save();
+      ctx.beginPath();
+      if(ui.ellipse.checked){
+        ctx.ellipse(b.x+b.w/2,b.y+b.h/2,b.w/2,b.h/2,0,0,Math.PI*2);
+      } else {
+        const r=Math.min(b.w,b.h)*.18;
+        ctx.roundRect(b.x,b.y,b.w,b.h,r);
+      }
+      ctx.clip();
+      ctx.filter=`blur(${blurPx}px)`;
+      ctx.drawImage(source,0,0);
+      ctx.filter='none';
+      ctx.restore();
+    }
+    source.width=1; source.height=1;
+    return heads;
+  }
+
+  const blurred=makeCanvas(canvas.width,canvas.height);
+  const bctx=blurred.getContext('2d',{alpha:false});
+  bctx.filter=`blur(${blurPx}px)`;
+  bctx.drawImage(source,0,0);
+  bctx.filter='none';
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(source,0,0);
+
+  if(ui.feather.checked){
+    const mask=makeCanvas(canvas.width,canvas.height);
+    const mctx=mask.getContext('2d');
+    mctx.clearRect(0,0,mask.width,mask.height); // fully transparent outside the head mask
+    mctx.fillStyle='#fff';
+    for(const b of heads) drawMaskShape(mctx,b);
+    const feathered=makeCanvas(canvas.width,canvas.height);
+    const fctx=feathered.getContext('2d');
+    fctx.filter=`blur(${Math.max(10,Math.round(blurPx*0.45))}px)`;
+    fctx.drawImage(mask,0,0);
+    fctx.filter='none';
+
+    const temp=makeCanvas(canvas.width,canvas.height);
+    const tctx=temp.getContext('2d');
+    tctx.drawImage(blurred,0,0);
+    tctx.globalCompositeOperation='destination-in';
+    tctx.drawImage(feathered,0,0);
+    tctx.globalCompositeOperation='source-over';
+    ctx.drawImage(temp,0,0);
+
+    mask.width=1; mask.height=1;
+    feathered.width=1; feathered.height=1;
+    temp.width=1; temp.height=1;
+  } else {
+    for(const b of heads){
+      ctx.save();
+      drawMaskShape(ctx,b);
+      ctx.clip();
+      ctx.drawImage(blurred,0,0);
+      ctx.restore();
+    }
+  }
+  source.width=1; source.height=1;
+  blurred.width=1; blurred.height=1;
+  return heads;
+}
+
+async function decodeImage(blob){
+  try { return await createImageBitmap(blob,{imageOrientation:'from-image'}); }
+  catch {
+    return await new Promise((resolve,reject)=>{
+      const u=URL.createObjectURL(blob); const img=new Image();
+      img.onload=()=>{URL.revokeObjectURL(u);resolve(img)};
+      img.onerror=()=>{URL.revokeObjectURL(u);reject(new Error('이미지 디코딩 실패'))};
+      img.src=u;
+    });
+  }
+}
+function render916(img,W,H){
+  const c=makeCanvas(W,H);
+  const ctx=c.getContext('2d',{alpha:false});
+  ctx.fillStyle='#111827'; ctx.fillRect(0,0,W,H);
+  const iw=img.width, ih=img.height;
+  const mode=ui.fitMode.value;
+  if(mode==='blurback'){
+    const s=Math.max(W/iw,H/ih), dw=iw*s, dh=ih*s, dx=(W-dw)/2, dy=(H-dh)/2;
+    ctx.save(); ctx.filter='blur(36px) brightness(0.72)'; ctx.drawImage(img,dx,dy,dw,dh); ctx.restore();
+    const s2=Math.min(W/iw,H/ih), dw2=iw*s2, dh2=ih*s2;
+    ctx.drawImage(img,(W-dw2)/2,(H-dh2)/2,dw2,dh2);
+  } else {
+    const s=mode==='cover' ? Math.max(W/iw,H/ih) : Math.min(W/iw,H/ih);
+    const dw=iw*s, dh=ih*s;
+    ctx.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh);
+  }
+  return c;
+}
+function drawPreview(targetCanvas, srcCanvas){
+  const ctx=targetCanvas.getContext('2d',{alpha:false});
+  ctx.clearRect(0,0,targetCanvas.width,targetCanvas.height);
+  ctx.fillStyle='#111827'; ctx.fillRect(0,0,targetCanvas.width,targetCanvas.height);
+  ctx.drawImage(srcCanvas,0,0,targetCanvas.width,targetCanvas.height);
+}
+function canvasToBlob(canvas,quality){
+  return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('JPG 변환 실패')),'image/jpeg',quality));
+}
+
+async function testFirstImage(){
+  if(!selectedZip) return;
+  cancelRequested=false;
+  ui.testBtn.disabled=true; ui.startBtnQuick.disabled=true; ui.startBtn.disabled=true; ui.zipInput.disabled=true;
+  log('첫 사진 테스트를 시작합니다.', true);
+  try{
+    await initEngine();
+    const input=await JSZip.loadAsync(selectedZip);
+    const entries=Object.values(input.files).filter(f=>!f.dir && /\.(jpe?g|png|webp)$/i.test(f.name));
+    if(!entries.length) throw new Error('지원되는 이미지가 ZIP 안에 없습니다.');
+    const entry=entries[0];
+    const name=safeName(entry.name);
+    log(`테스트 사진: ${name}`);
+    const blob=await entry.async('blob');
+    const img=await decodeImage(blob);
+    const [W,H]=ui.resolution.value.split('x').map(Number);
+    const canvas=render916(img,W,H);
+    if(img.close) img.close();
+    drawPreview(ui.previewBefore,canvas);
+    const faces=await detectRobust(canvas);
+    const heads=applyBlur(canvas,faces);
+    drawPreview(ui.previewAfter,canvas);
+    log(`테스트 완료: 블러 영역 ${heads.length}개. 미리보기를 확인해 주세요.`);
+    window.cardUI?.go?.(4);
+    if(heads.length===0) log('⚠ 얼굴이 자동 탐지되지 않았습니다. 확인이 필요합니다.');
+    canvas.width=1; canvas.height=1;
+  }catch(e){
+    log(`테스트 오류: ${e?.message||e}`);
+    alert(`테스트 중 오류가 발생했습니다.\n${e?.message||e}`);
+  }finally{
+    ui.testBtn.disabled=!selectedZip; ui.startBtnQuick.disabled=!selectedZip; ui.startBtn.disabled=!selectedZip; ui.zipInput.disabled=false;
+  }
+}
+
+async function processZip(){
+  if(!selectedZip) return;
+  cancelRequested=false;
+  ui.startBtnQuick.disabled=true; ui.startBtn.disabled=true; ui.cancelBtn.disabled=false; ui.zipInput.disabled=true;
+  window.cardUI?.go?.(5);
+  ui.summary.style.display='grid'; ui.sDone.textContent='0'; ui.sFaces.textContent='0'; ui.sReview.textContent='0'; ui.sError.textContent='0';
+  setProgress(0,1); log('전체 처리를 시작합니다.', true);
+  try{
+    await initEngine();
+    log('파일을 준비하는 중…');
+    const input = await JSZip.loadAsync(selectedZip);
+    const entries = Object.values(input.files).filter(f=>!f.dir && /\.(jpe?g|png|webp)$/i.test(f.name));
+    if(!entries.length) throw new Error('지원되는 이미지(JPG/JPEG/PNG/WEBP)가 ZIP 안에 없습니다.');
+    ui.sAll.textContent=String(entries.length);
+    log(`사진 ${entries.length}장을 불러왔습니다.`);
+
+    const out = new JSZip();
+    const folder = out.folder('JinA_916_Blurred');
+    const review=[]; const errors=[];
+    let done=0,totalFaces=0,totalErrors=0;
+    const [W,H]=ui.resolution.value.split('x').map(Number);
+    const quality=Number(ui.quality.value)/100;
+
+    for(const entry of entries){
+      if(cancelRequested){ log('사용자 요청으로 중지했습니다.'); break; }
+      const name=safeName(entry.name);
+      try{
+        log(`${done+1}/${entries.length} · ${name}`);
+        const blob=await entry.async('blob');
+        const img=await decodeImage(blob);
+        const canvas=render916(img,W,H);
+        if(img.close) img.close();
+        if(done===0) drawPreview(ui.previewBefore, canvas);
+
+        const faces=await detectRobust(canvas);
+        totalFaces += faces.length;
+        const heads=applyBlur(canvas,faces);
+        if(done===0) drawPreview(ui.previewAfter, canvas);
+        if(heads.length===0) review.push([name,'자동 얼굴 미탐지','최종 이미지 육안 확인 필요']);
+
+        const jpg=await canvasToBlob(canvas,quality);
+        folder.file(`${baseName(name)}_916_headblur.jpg`,jpg);
+        canvas.width=1; canvas.height=1;
+        done++;
+        ui.sDone.textContent=String(done); ui.sFaces.textContent=String(totalFaces); ui.sReview.textContent=String(review.length); ui.sError.textContent=String(totalErrors);
+        setProgress(done,entries.length);
+        await sleepFrame();
+      }catch(e){
+        totalErrors++;
+        errors.push([name,String(e?.message||e)]);
+        review.push([name,'처리 오류',String(e?.message||e)]);
+        ui.sReview.textContent=String(review.length); ui.sError.textContent=String(totalErrors);
+        log(`⚠ ${name}: ${e?.message||e}`);
+      }
+    }
+    if(done===0) throw new Error('완료된 이미지가 없습니다.');
+
+    const csvRows=[['file','status','note'],...review].map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(','));
+    folder.file('_REVIEW_REQUIRED.csv','\ufeff'+csvRows.join('\r\n'));
+    const report=[
+      '진아 9:16 얼굴·머리 블러 처리 보고서',
+      `생성: ${new Date().toLocaleString('ko-KR')}`,
+      `입력 사진: ${entries.length}`,
+      `완료: ${done}`,
+      `검출 얼굴 수: ${totalFaces}`,
+      `재확인 필요: ${review.length}`,
+      `오류: ${totalErrors}`,
+      `해상도: ${W}x${H}`,
+      `배치: ${ui.fitMode.value}`,
+      `블러 강도: ${ui.blur.value}px`,
+      `머리 보호 범위: ${ui.headScale.value}%`,
+      `탐지 민감도: ${Number(ui.confidence.value)/100}`,
+      `정밀 탐색(6분할): ${ui.precision.checked?'ON':'OFF'}`,
+      `작은 얼굴 보강: ${ui.smallFaceBoost.checked?'ON':'OFF'}`,
+      `12분할 강화: ${ui.extraGrid.checked?'ON':'OFF'}`,
+      `첫 버전 정확 모드: ${exactV1Mode?'ON':'OFF'}`,
+      '',
+      '자동 탐지 결과는 최종 확인이 필요할 수 있습니다.'
+    ];
+    folder.file('_PROCESSING_REPORT.txt',report.join('\r\n'));
+    if(errors.length) folder.file('_ERRORS.txt',errors.map(x=>x.join(' | ')).join('\r\n'));
+
+    log('결과 ZIP을 만드는 중…');
+    const zipBlob=await out.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}}, meta=>{
+      ui.pct.textContent=`ZIP ${Math.round(meta.percent)}%`;
+    });
+    const a=document.createElement('a');
+    const url=URL.createObjectURL(zipBlob);
+    a.href=url; a.download=`JinA_916_HeadBlur_${new Date().toISOString().slice(0,10)}.zip`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    setProgress(done,entries.length);
+    log(`완료: ${done}장 / 검출 ${totalFaces}개 / 확인 ${review.length}장 / 오류 ${totalErrors}장. ZIP 다운로드를 시작했습니다.`);
+  }catch(e){
+    log(`오류: ${e?.message||e}`);
+    alert(`처리 중 오류가 발생했습니다.\n${e?.message||e}`);
+  }finally{
+    ui.testBtn.disabled=!selectedZip; ui.startBtnQuick.disabled=!selectedZip; ui.startBtn.disabled=!selectedZip; ui.cancelBtn.disabled=true; ui.zipInput.disabled=false;
+  }
+}
+
+ui.zipInput.addEventListener('change',e=>{
+  selectedZip=e.target.files?.[0]||null;
+  ui.fileline.textContent=selectedZip?`${selectedZip.name} · ${(selectedZip.size/1024/1024).toFixed(1)} MB`:'아직 선택된 파일이 없습니다.';
+  ui.testBtn.disabled=!selectedZip; ui.startBtnQuick.disabled=!selectedZip; ui.startBtn.disabled=!selectedZip;
+});
+['dragenter','dragover'].forEach(t=>ui.drop.addEventListener(t,e=>{e.preventDefault();ui.drop.classList.add('drag')}));
+['dragleave','drop'].forEach(t=>ui.drop.addEventListener(t,e=>{e.preventDefault();ui.drop.classList.remove('drag')}));
+ui.drop.addEventListener('drop',e=>{
+  const f=[...(e.dataTransfer?.files||[])].find(x=>/\.zip$/i.test(x.name));
+  if(f){ selectedZip=f; ui.fileline.textContent=`${f.name} · ${(f.size/1024/1024).toFixed(1)} MB`; ui.testBtn.disabled=false; ui.startBtnQuick.disabled=false; ui.startBtn.disabled=false; }
+});
+ui.blur.addEventListener('input',updateRangeLabels);
+ui.headScale.addEventListener('input',updateRangeLabels);
+ui.confidence.addEventListener('input',updateRangeLabels);
+ui.quality.addEventListener('input',updateRangeLabels);
+ui.presetV1.addEventListener('click',()=>applyPreset('v1'));
+ui.presetStrict.addEventListener('click',()=>applyPreset('strict'));
+ui.presetHQ.addEventListener('click',()=>applyPreset('hq'));
+ui.testBtn.addEventListener('click',testFirstImage);
+ui.startBtnQuick.addEventListener('click',processZip);
+ui.startBtn.addEventListener('click',processZip);
+ui.cancelBtn.addEventListener('click',()=>{ cancelRequested=true; ui.cancelBtn.disabled=true; log('중지 요청됨 — 현재 사진 처리 후 멈춥니다.'); });
+
+applyPreset('v1');
+log('ZIP 파일을 선택해 주세요.', true);
+</script>
+</body>
+</html>
